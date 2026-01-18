@@ -33,7 +33,6 @@ This project teaches you:
 ## 📚 Documentation
 
 - **[LEARNING.md](LEARNING.md)** - Comprehensive guide to Go and REST concepts
-- **[examples.md](examples.md)** - API usage examples with curl, JavaScript, Python
 - **[PRD.md](PRD.md)** - Product requirements document
 
 ## Features
