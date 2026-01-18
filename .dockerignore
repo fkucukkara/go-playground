@@ -1,0 +1,6 @@
+.cursor/
+.git/
+*.md
+Dockerfile
+.dockerignore
+.gitignore

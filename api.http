@@ -1,0 +1,225 @@
+### Go Playground API - HTTP Request File
+### Use with REST Client extension in VS Code (e.g., REST Client by Huachao Mao)
+### Base URL
+@baseUrl = http://localhost:8080
+
+### Variables
+@contentType = application/json
+
+##########################################
+### Health Check
+##########################################
+
+### Get Health Status
+GET {{baseUrl}}/health
+
+##########################################
+### Snippet Management (CRUD)
+##########################################
+
+### Create a Snippet - Hello World
+# @name createHelloWorld
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Hello World",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, World!\")\n}",
+  "description": "Classic Hello World program"
+}
+
+### Create a Snippet - FizzBuzz
+# @name createFizzBuzz
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "FizzBuzz",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 1; i <= 15; i++ {\n\t\tif i%15 == 0 {\n\t\t\tfmt.Println(\"FizzBuzz\")\n\t\t} else if i%3 == 0 {\n\t\t\tfmt.Println(\"Fizz\")\n\t\t} else if i%5 == 0 {\n\t\t\tfmt.Println(\"Buzz\")\n\t\t} else {\n\t\t\tfmt.Println(i)\n\t\t}\n\t}\n}",
+  "description": "Classic FizzBuzz implementation"
+}
+
+### Create a Snippet - Fibonacci
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Fibonacci",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc fibonacci(n int) int {\n\tif n <= 1 {\n\t\treturn n\n\t}\n\treturn fibonacci(n-1) + fibonacci(n-2)\n}\n\nfunc main() {\n\tfor i := 0; i < 10; i++ {\n\t\tfmt.Printf(\"fib(%d) = %d\\n\", i, fibonacci(i))\n\t}\n}",
+  "description": "Recursive Fibonacci calculator"
+}
+
+### List All Snippets
+GET {{baseUrl}}/snippets
+
+### Get a Specific Snippet (change ID as needed)
+GET {{baseUrl}}/snippets/snippet-1
+
+### Update a Snippet (change ID as needed)
+PUT {{baseUrl}}/snippets/snippet-1
+Content-Type: {{contentType}}
+
+{
+  "title": "Hello World (Updated)",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, Updated World!\")\n\tfmt.Println(\"This snippet has been modified.\")\n}"
+}
+
+### Partial Update a Snippet (only title)
+PUT {{baseUrl}}/snippets/snippet-1
+Content-Type: {{contentType}}
+
+{
+  "title": "Hello World - Version 2"
+}
+
+### Delete a Snippet (change ID as needed)
+DELETE {{baseUrl}}/snippets/snippet-1
+
+##########################################
+### Execute Snippets
+##########################################
+
+### Execute a Snippet (change ID as needed)
+POST {{baseUrl}}/snippets/snippet-1/execute
+Content-Type: {{contentType}}
+
+{}
+
+### Execute a Snippet with Custom Timeout
+POST {{baseUrl}}/snippets/snippet-2/execute
+Content-Type: {{contentType}}
+
+{
+  "timeout": 3
+}
+
+##########################################
+### OpenAPI Documentation
+##########################################
+
+### Get Swagger/OpenAPI Specification
+GET {{baseUrl}}/swagger.json
+
+##########################################
+### Error Test Cases
+##########################################
+
+### Test: Create Snippet Without Title
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "code": "package main\n\nfunc main() {}"
+}
+
+### Test: Create Snippet Without Code
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Empty Snippet"
+}
+
+### Test: Invalid Content-Type
+POST {{baseUrl}}/snippets
+Content-Type: text/plain
+
+{
+  "title": "Test",
+  "code": "package main\n\nfunc main() {}"
+}
+
+### Test: Get Non-Existent Snippet
+GET {{baseUrl}}/snippets/snippet-999
+
+### Test: Update Non-Existent Snippet
+PUT {{baseUrl}}/snippets/snippet-999
+Content-Type: {{contentType}}
+
+{
+  "title": "Does Not Exist"
+}
+
+### Test: Delete Non-Existent Snippet
+DELETE {{baseUrl}}/snippets/snippet-999
+
+### Test: Execute Non-Existent Snippet
+POST {{baseUrl}}/snippets/snippet-999/execute
+Content-Type: {{contentType}}
+
+{}
+
+### Test: Code with Restricted Import (os/exec)
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Dangerous Code",
+  "code": "package main\n\nimport \"os/exec\"\n\nfunc main() {\n\texec.Command(\"ls\").Run()\n}"
+}
+
+### Test: Code with Restricted Import (syscall)
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "System Call",
+  "code": "package main\n\nimport \"syscall\"\n\nfunc main() {\n\tsyscall.Exit(0)\n}"
+}
+
+### Test: Code with Syntax Error
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Syntax Error",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Missing closing parenthesis\"\n}"
+}
+
+##########################################
+### Complete Workflow Example
+##########################################
+
+### Step 1: Create a new snippet
+# @name workflowCreate
+POST {{baseUrl}}/snippets
+Content-Type: {{contentType}}
+
+{
+  "title": "Workflow Example",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Initial version\")\n}",
+  "description": "Testing complete workflow"
+}
+
+### Step 2: List all snippets (verify creation)
+GET {{baseUrl}}/snippets
+
+### Step 3: Get the created snippet
+GET {{baseUrl}}/snippets/snippet-1
+
+### Step 4: Execute the snippet
+POST {{baseUrl}}/snippets/snippet-1/execute
+Content-Type: {{contentType}}
+
+{}
+
+### Step 5: Update the snippet
+PUT {{baseUrl}}/snippets/snippet-1
+Content-Type: {{contentType}}
+
+{
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Updated version\")\n}"
+}
+
+### Step 6: Execute the updated snippet
+POST {{baseUrl}}/snippets/snippet-1/execute
+Content-Type: {{contentType}}
+
+{}
+
+### Step 7: Delete the snippet
+DELETE {{baseUrl}}/snippets/snippet-1
+
+### Step 8: Verify deletion (should return 404)
+GET {{baseUrl}}/snippets/snippet-1
+
